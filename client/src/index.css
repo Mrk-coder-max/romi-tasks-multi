@@ -17,6 +17,17 @@
   --theme-text-primary: #FFFFFF;
   --theme-text-secondary: #9CA3AF;
   --theme-border: #333333;
+
+  /* RGB values for Tailwind opacity support */
+  --theme-primary-rgb: 0 102 255;
+  --theme-primary-dark-rgb: 0 68 204;
+  --theme-success-rgb: 0 210 106;
+  --theme-warning-rgb: 255 184 0;
+  --theme-danger-rgb: 255 68 68;
+  --theme-bg-dark-rgb: 26 26 26;
+  --theme-bg-darker-rgb: 18 18 18;
+  --theme-border-rgb: 51 51 51;
+  --theme-text-secondary-rgb: 156 163 175;
 }
 
 * {

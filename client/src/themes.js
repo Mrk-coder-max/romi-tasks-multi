@@ -67,11 +67,20 @@ export function getTheme(themeId) {
   return themes[themeId] || themes.roblox;
 }
 
+// Convert hex to RGB values
+function hexToRgb(hex) {
+  const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+  return result
+    ? `${parseInt(result[1], 16)} ${parseInt(result[2], 16)} ${parseInt(result[3], 16)}`
+    : '0 0 0';
+}
+
 // Apply theme to CSS variables
 export function applyTheme(themeId) {
   const theme = getTheme(themeId);
   const root = document.documentElement;
 
+  // Set hex values
   root.style.setProperty('--theme-primary', theme.primary);
   root.style.setProperty('--theme-primary-light', theme.primaryLight);
   root.style.setProperty('--theme-primary-dark', theme.primaryDark);
@@ -85,6 +94,17 @@ export function applyTheme(themeId) {
   root.style.setProperty('--theme-text-primary', theme.textPrimary);
   root.style.setProperty('--theme-text-secondary', theme.textSecondary);
   root.style.setProperty('--theme-border', theme.border);
+
+  // Set RGB values for Tailwind opacity support
+  root.style.setProperty('--theme-primary-rgb', hexToRgb(theme.primary));
+  root.style.setProperty('--theme-primary-dark-rgb', hexToRgb(theme.primaryDark));
+  root.style.setProperty('--theme-success-rgb', hexToRgb(theme.success));
+  root.style.setProperty('--theme-warning-rgb', hexToRgb(theme.warning));
+  root.style.setProperty('--theme-danger-rgb', hexToRgb(theme.danger));
+  root.style.setProperty('--theme-bg-dark-rgb', hexToRgb(theme.bgDark));
+  root.style.setProperty('--theme-bg-darker-rgb', hexToRgb(theme.bgDarker));
+  root.style.setProperty('--theme-border-rgb', hexToRgb(theme.border));
+  root.style.setProperty('--theme-text-secondary-rgb', hexToRgb(theme.textSecondary));
 
   // Store current theme class on body for Tailwind
   document.body.className = document.body.className

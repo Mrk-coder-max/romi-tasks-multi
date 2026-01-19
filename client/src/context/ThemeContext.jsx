@@ -2,7 +2,8 @@ import { createContext, useContext, useState, useEffect } from 'react';
 import { themes, getTheme, applyTheme } from '../themes';
 import { useAuth } from './AuthContext';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+// Use relative URL for API calls (proxied through nginx)
+const API_URL = '';
 
 const ThemeContext = createContext();
 
