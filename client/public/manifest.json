@@ -1,0 +1,21 @@
+{
+  "name": "RomiTasks - מטלות רומי",
+  "short_name": "RomiTasks",
+  "description": "מערכת תגמול Robux למטלות בית",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "orientation": "portrait",
+  "lang": "he",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["lifestyle", "productivity"]
+}

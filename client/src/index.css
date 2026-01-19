@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme CSS Variables - default to Roblox theme */
+:root {
+  --theme-primary: #0066FF;
+  --theme-primary-light: #3388FF;
+  --theme-primary-dark: #0044CC;
+  --theme-success: #00D26A;
+  --theme-success-light: #33DD88;
+  --theme-warning: #FFB800;
+  --theme-danger: #FF4444;
+  --theme-bg-dark: #1A1A1A;
+  --theme-bg-darker: #121212;
+  --theme-bg-card: #252525;
+  --theme-text-primary: #FFFFFF;
+  --theme-text-secondary: #9CA3AF;
+  --theme-border: #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Rubik', 'Assistant', sans-serif;
+  background-color: var(--theme-bg-darker);
+  color: var(--theme-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1A1A1A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #393939;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5C5C5C;
+}
+
+/* RTL fixes */
+input[type="number"] {
+  direction: ltr;
+  text-align: right;
+}
+
+/* Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-pulse-slow {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.animate-bounce-slow {
+  animation: bounce 1s ease-in-out infinite;
+}
+
+/* Task card styles */
+.task-card {
+  @apply bg-roblox-dark rounded-xl p-4 transition-all duration-200;
+}
+
+.task-card:active {
+  @apply scale-95;
+}
+
+.task-card.complete {
+  @apply border-2 border-roblox-green bg-roblox-green/10;
+}
+
+.task-card.partial {
+  @apply border-2 border-roblox-yellow bg-roblox-yellow/10;
+}
+
+/* Button styles */
+.btn {
+  @apply px-6 py-3 rounded-xl font-medium transition-all duration-200 active:scale-95;
+}
+
+.btn-primary {
+  @apply bg-roblox-blue text-white hover:bg-roblox-blue-hover;
+}
+
+.btn-secondary {
+  @apply bg-roblox-gray text-white hover:bg-roblox-gray-light;
+}
+
+.btn-success {
+  @apply bg-roblox-green text-white;
+}
+
+/* PIN input */
+.pin-input {
+  @apply w-14 h-16 text-center text-2xl font-bold bg-roblox-dark border-2 border-roblox-gray rounded-xl focus:border-roblox-blue focus:outline-none transition-colors;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-3 bg-roblox-gray rounded-full overflow-hidden;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-roblox-blue rounded-full transition-all duration-500;
+}
+
+/* Roblox logo square */
+.roblox-logo {
+  @apply w-12 h-12 bg-white rounded-lg flex items-center justify-center;
+}
+
+.roblox-logo-inner {
+  @apply w-4 h-4 bg-black;
+}
+
+/* Theme-aware utility classes */
+.bg-theme-primary {
+  background-color: var(--theme-primary);
+}
+
+.bg-theme-primary-light {
+  background-color: var(--theme-primary-light);
+}
+
+.bg-theme-dark {
+  background-color: var(--theme-bg-dark);
+}
+
+.bg-theme-darker {
+  background-color: var(--theme-bg-darker);
+}
+
+.bg-theme-card {
+  background-color: var(--theme-bg-card);
+}
+
+.bg-theme-success {
+  background-color: var(--theme-success);
+}
+
+.text-theme-primary {
+  color: var(--theme-primary);
+}
+
+.text-theme-success {
+  color: var(--theme-success);
+}
+
+.text-theme-secondary {
+  color: var(--theme-text-secondary);
+}
+
+.border-theme-primary {
+  border-color: var(--theme-primary);
+}
+
+.border-theme-success {
+  border-color: var(--theme-success);
+}
+
+.border-theme {
+  border-color: var(--theme-border);
+}
+
+/* Theme hover states */
+.hover\:bg-theme-primary:hover {
+  background-color: var(--theme-primary-dark);
+}
+
+/* Focus states */
+.focus\:border-theme-primary:focus {
+  border-color: var(--theme-primary);
+}
+
+/* Task card with theme support */
+.task-card-themed {
+  background-color: var(--theme-bg-dark);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  transition: all 0.2s;
+}
+
+.task-card-themed.complete {
+  border: 2px solid var(--theme-success);
+  background-color: rgba(0, 210, 106, 0.1);
+}
+
+.task-card-themed.partial {
+  border: 2px solid var(--theme-warning);
+  background-color: rgba(255, 184, 0, 0.1);
+}

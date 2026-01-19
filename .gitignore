@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Database (contains user data)
+*.db
+database/*.db
+
+# Build output
+client/dist/
+
+# Environment
+.env
+.env.local
+.env.production
+
+# Logs
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+tmp/
+*.pdf
+
+# PM2
+.pm2/
